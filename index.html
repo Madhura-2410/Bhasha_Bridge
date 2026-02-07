@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhasha Bridge - AI Multilingual Platform</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        // Apply theme immediately to prevent flash
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-theme');
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- NAV BAR -->
+    <nav id="top-navbar" class="hidden">
+        <a href="#" class="brand-title" id="nav-brand-link">
+            <span class="material-icons-round text-primary">graphic_eq</span>
+            <span data-key="brand">Bhasha Bridge</span>
+        </a>
+
+        <ul class="nav-links">
+            <li class="nav-item active" data-view="view-translator" data-key="nav_translator">Translator</li>
+            <li class="nav-item" data-view="view-conversation" data-key="nav_conversation">Live Conversation</li>
+            <li class="nav-item" data-view="view-education" data-key="nav_education">Education</li>
+            <li class="nav-item" data-view="view-learning" data-key="nav_learning">Language Learning</li>
+            <li class="nav-item" data-view="view-voice" data-key="nav_voice">Voice Customization</li>
+
+            <li class="nav-item" data-view="view-multimodal" data-key="nav_multimodal">Multi-Modal</li>
+            <li class="nav-item" data-view="view-emergency" data-key="nav_emergency"
+                style="color: var(--primary); font-weight: bold;">Emergency SOS</li>
+            <li class="nav-item" data-view="view-history" data-key="nav_history">History</li>
+        </ul>
+    </nav>
+
+    <!-- LANDING PAGE -->
+    <section id="view-landing">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="btn-icon"
+            style="position: absolute; top: 2rem; right: 2rem; z-index: 300;">
+            <span class="material-icons-round">light_mode</span>
+        </button>
+
+        <h1 class="landing-title">Bhasha Bridge</h1>
+        <p class="landing-desc" data-key="landing_desc">
+            An AI-powered multilingual speech translation platform for Indian languages, designed for education, public
+            services, and inclusive communication.
+        </p>
+
+        <!-- Language Selection Circles -->
+        <div class="lang-circles-container" style="margin: 2rem 0;">
+            <p style="margin-bottom: 1rem; opacity: 0.8;" data-key="select_lang_prompt">Select the language for the
+                website</p>
+            <div class="flex gap-sm justify-center flex-wrap" style="max-width: 800px; margin: 0 auto;">
+                <button class="lang-circle-btn active" data-site-lang="en">English</button>
+                <button class="lang-circle-btn" data-site-lang="hi">हिंदी</button>
+                <button class="lang-circle-btn" data-site-lang="kn">ಕನ್ನಡ</button>
+                <button class="lang-circle-btn" data-site-lang="ta">தமிழ்</button>
+                <button class="lang-circle-btn" data-site-lang="te">తెలుగు</button>
+                <button class="lang-circle-btn" data-site-lang="ml">മലയാളം</button>
+                <button class="lang-circle-btn" data-site-lang="mr">मराठी</button>
+                <button class="lang-circle-btn" data-site-lang="bn">বাংলা</button>
+                <button class="lang-circle-btn" data-site-lang="gu">ગુજરાતી</button>
+                <button class="lang-circle-btn" data-site-lang="pa">ਪੰਜਾਬੀ</button>
+            </div>
+        </div>
+
+        <div class="landing-spacer"></div>
+        <button id="btn-get-started" class="btn btn-primary btn-get-started">
+            <span data-key="btn_get_started">Get Started!</span> <span class="material-icons-round">arrow_forward</span>
+        </button>
+    </section>
+
+    <!-- MAIN APP CONTENT -->
+    <main id="main-content" class="hidden">
+
+        <!-- HEADER -->
+        <header class="page-header glass">
+            <div style="padding-left: var(--spacing-lg);">
+                <h2 id="page-title">Text & Speech Translator</h2>
+                <div class="flex items-center gap-sm">
+                    <span class="tag tag-beta hidden" id="offline-indicator">Offline Mode Active</span>
+                </div>
+            </div>
+            <div style="padding-right: var(--spacing-lg);" class="flex items-center gap-sm" id="header-right-text">
+
+                <!-- Theme Toggle -->
+                <button id="header-theme-toggle" class="btn-icon" title="Toggle Light/Dark Theme">
+                    <span class="material-icons-round">light_mode</span>
+                </button>
+                <div class="connectivity-dot" title="System Online"
+                    style="width: 10px; height: 10px; background: #22c55e; border-radius: 50%;"></div>
+            </div>
+        </header>
+
+        <!-- VIEW 1: TRANSLATOR (Home) -->
+        <section id="view-translator" class="view-section">
+            <div class="translator-grid">
+                <!-- Inputs (Source) -->
+                <div class="translation-card">
+                    <div class="card-header">
+                        <select class="lang-select" id="trans-source-lang">
+                            <option value="en-IN">English (India)</option>
+                            <option value="hi-IN">Hindi (हिंदी)</option>
+                            <option value="ta-IN">Tamil (தமிழ்)</option>
+                            <option value="te-IN">Telugu (తెలుగు)</option>
+                            <option value="bn-IN">Bengali (বাংলা)</option>
+                            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                            <option value="mr-IN">Marathi (मराठी)</option>
+                            <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                        </select>
+                    </div>
+
+                    <textarea class="text-input" id="trans-source-text" placeholder="Type or speak..."></textarea>
+
+                    <div class="card-footer">
+                        <div class="flex items-center gap-sm">
+                            <button class="btn-mic-lg" id="trans-mic-btn" title="Speak to Translate">
+                                <span class="material-icons-round">mic</span>
+                            </button>
+
+                            <!-- Upload Feature -->
+                            <div class="upload-container">
+                                <button class="btn btn-outline" id="trans-upload-btn" title="Upload File">
+                                    <span class="material-icons-round">upload_file</span> Upload
+                                </button>
+                                <input type="file" id="file-input-hidden" class="hidden"
+                                    accept=".txt,.pdf,.mp3,.mp4,.wav">
+                            </div>
+                        </div>
+
+                        <!-- Manual Translate Button -->
+                        <button class="btn btn-primary" id="trans-action-btn">
+                            Translate <span class="material-icons-round" style="font-size: 1.2rem;">translate</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Center Controls -->
+                <div class="flex-col items-center gap-sm" style="margin-top: 15vh;">
+                    <button class="btn-icon" id="trans-swap-btn" title="Swap Languages">
+                        <span class="material-icons-round">swap_horiz</span>
+                    </button>
+                    <button class="btn-icon" id="trans-clear-btn" title="Clear All">
+                        <span class="material-icons-round">delete_outline</span>
+                    </button>
+                </div>
+
+                <!-- Outputs (Target) -->
+                <div class="translation-card">
+                    <div class="card-header">
+                        <select class="lang-select" id="trans-target-lang">
+                            <option value="hi-IN">Hindi (हिंदी)</option>
+                            <option value="en-IN">English (India)</option>
+                            <option value="ta-IN">Tamil (தமிழ்)</option>
+                            <option value="te-IN">Telugu (తెలుగు)</option>
+                            <option value="bn-IN">Bengali (বাংলা)</option>
+                            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                            <option value="mr-IN">Marathi (मराठी)</option>
+                            <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                        </select>
+                    </div>
+
+                    <textarea class="text-input" id="trans-target-text" readonly
+                        placeholder="Translation will appear here..."></textarea>
+
+                    <div class="card-footer">
+                        <div class="flex items-center gap-sm">
+                            <button class="btn-icon" id="trans-speak-btn" title="Play Audio">
+                                <span class="material-icons-round">volume_up</span>
+                            </button>
+                            <button class="btn-icon" id="trans-copy-btn" title="Copy Text" style="position: relative;">
+                                <span class="material-icons-round">content_copy</span>
+                                <!-- Tooltip -->
+                                <span class="copy-tooltip" id="copy-tooltip">Text copied!</span>
+                            </button>
+                            <button class="btn-icon" id="trans-download-btn" title="Download Text">
+                                <span class="material-icons-round">download</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        style="margin-top: 10px; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; opacity: 0.6;">
+                        <span class="material-icons-round" style="font-size: 1rem;">auto_fix_high</span>
+                        <span>Accent & Disfluency Normalization</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Summary Panel -->
+            <div class="status-summary-panel"
+                style="display: flex; justify-content: center; align-items: center; gap: 3rem; text-align: center;">
+                <div class="status-item"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="status-label">Emotion Detected</span>
+                    <span class="status-value highlight" id="status-emotion">Neutral</span>
+                </div>
+                <div class="status-item"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="status-label">AI Confidence</span>
+                    <span class="status-value highlight" id="status-confidence">-</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- VIEW 2: CONVERSATION -->
+        <section id="view-conversation" class="view-section hidden">
+            <div class="split-screen">
+                <!-- PANEL A -->
+                <div class="speaker-panel" id="panel-a">
+                    <div class="flex justify-between items-center w-full"
+                        style="width: 100%; position: absolute; top: 1rem; padding: 0 2rem;">
+                        <span class="font-bold opacity-50">SPEAKER A (You)</span>
+                        <select class="btn-outline" style="border-radius: 4px; padding: 2px; min-width: 100px;"
+                            id="conv-lang-a">
+                            <option value="en-IN">English (India)</option>
+                            <option value="hi-IN">Hindi (हिंदी)</option>
+                            <option value="ta-IN">Tamil (தமிழ்)</option>
+                            <option value="te-IN">Telugu (తెలుగు)</option>
+                            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                            <option value="ml-IN">Malayalam (മലയാളം)</option>
+                            <option value="mr-IN">Marathi (मराठी)</option>
+                            <option value="bn-IN">Bengali (বাংলা)</option>
+                            <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                            <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                            <option value="or-IN">Odia (ଓଡ଼ିଆ)</option>
+                        </select>
+                    </div>
+                    <div class="live-text" id="conv-text-a">Press mic to start...</div>
+                    <div class="speaker-controls">
+                        <button class="btn-mic-lg" id="conv-mic-a">
+                            <span class="material-icons-round">mic</span>
+                        </button>
+                        <button class="btn-icon" id="conv-speak-a" title="Play Translation">
+                            <span class="material-icons-round">volume_up</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PANEL B -->
+                <div class="speaker-panel" id="panel-b">
+                    <div class="flex justify-between items-center w-full"
+                        style="width: 100%; position: absolute; top: 1rem; padding: 0 2rem;">
+                        <select class="btn-outline" style="border-radius: 4px; padding: 2px; min-width: 100px;"
+                            id="conv-lang-b">
+                            <option value="hi-IN">Hindi (हिंदी)</option>
+                            <option value="en-IN">English (India)</option>
+                            <option value="ta-IN">Tamil (தமிழ்)</option>
+                            <option value="te-IN">Telugu (తెలుగు)</option>
+                            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                            <option value="ml-IN">Malayalam (മലയാളം)</option>
+                            <option value="mr-IN">Marathi (मराठी)</option>
+                            <option value="bn-IN">Bengali (বাংলা)</option>
+                            <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                            <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                            <option value="or-IN">Odia (ଓଡ଼ିଆ)</option>
+                        </select>
+                        <span class="font-bold opacity-50">SPEAKER B</span>
+                    </div>
+
+                    <div class="live-text" id="conv-text-b">Waiting...</div>
+                    <div class="speaker-controls">
+                        <button class="btn-mic-lg" id="conv-mic-b">
+                            <span class="material-icons-round">mic</span>
+                        </button>
+                        <button class="btn-icon" id="conv-speak-b" title="Play Translation">
+                            <span class="material-icons-round">volume_up</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: EDUCATION -->
+        <section id="view-education" class="view-section hidden">
+            <div class="glass" style="padding: 2rem; border-radius: var(--radius-md);">
+                <div class="flex-col" style="gap: 0.75rem;">
+                    <div class="flex-col" style="gap: 0.4rem;">
+                        <label style="font-weight: 600;">Paste Lecture Text</label>
+                        <textarea id="edu-text-paste" class="text-input" style="min-height: 250px;" maxlength="100000"
+                            placeholder="Paste your large lecture notes, transcripts, or text here..."></textarea>
+                    </div>
+
+                    <div class="flex-col" style="gap: 0.5rem; margin-top: 0.5rem;">
+                        <label style="font-weight: 600;">Target Language</label>
+                        <select id="edu-target-lang" class="lang-select">
+                            <option value="en-IN">English (India)</option>
+                            <option value="hi-IN">Hindi (हिंदी)</option>
+                            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                            <option value="ta-IN">Tamil (தமிழ்)</option>
+                            <option value="te-IN">Telugu (తెలుగు)</option>
+                            <option value="mr-IN">Marathi (मराठी)</option>
+                            <option value="bn-IN">Bengali (বাংলা)</option>
+                        </select>
+                    </div>
+
+                    <button id="edu-translate-action" class="btn btn-primary"
+                        style="margin-top: 1rem; width: 220px; align-self: center; justify-content: center; border-radius: var(--radius-xs);">Translate
+                        Content</button>
+                </div>
+            </div>
+            <div id="edu-result" class="hidden" style="margin-top: 2rem;">
+                <div class="flex justify-between items-center" style="margin-bottom: 1rem;">
+                    <h4 id="edu-file-name">Translated Content</h4>
+                    <div><button class="btn btn-outline" id="edu-download-btn" style="font-size: 0.8rem;">Download
+                            Result</button></div>
+                </div>
+                <div class="translation-card" style="height: auto; min-height: 200px; padding-bottom: 2rem;">
+                    <div style="margin-top: 1rem;">
+                        <textarea id="edu-output-text" class="text-input" readonly
+                            style="min-height: 200px; font-size: 1.1rem; border: none; background: transparent; width: 100%;"
+                            placeholder="Translated content will appear here..."></textarea>
+                        <div class="flex justify-center"
+                            style="margin-top: 1.5rem; border-top: 1px solid var(--border-light); padding-top: 1.5rem;">
+                            <button class="btn btn-primary" id="edu-play-btn" style="padding: 1rem 2rem;">
+                                <span class="material-icons-round">play_circle</span> Play Audio (Lecture Mode)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: LEARNING -->
+        <section id="view-learning" class="view-section hidden">
+            <div class="practice-container">
+                <center>
+                    <h3>Learn Indian languages by speaking. AI assesses your accuracy.</h3>
+                </center>
+
+                <div class="learning-controls-grid">
+                    <div class="learn-select-group">
+                        <label>Indian Languages to Learn</label>
+                        <select class="btn-outline" id="learn-indian-lang" style="width: 100%; padding: 0.8rem;">
+                            <option value="" disabled selected>Select Language</option>
+                            <option value="hi-IN">Hindi (हिंदी)</option>
+                            <option value="ta-IN">Tamil (தமிழ்)</option>
+                            <option value="te-IN">Telugu (తెలుగు)</option>
+                            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                            <option value="ml-IN">Malayalam (മലയാളം)</option>
+                            <option value="mr-IN">Marathi (मराठी)</option>
+                            <option value="bn-IN">Bengali (বাংলা)</option>
+                            <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                            <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                            <option value="or-IN">Odia (ଓଡ଼ିଆ)</option>
+                        </select>
+                    </div>
+
+                    <div class="learn-select-group">
+                        <label>Foreign Languages to Learn</label>
+                        <select class="btn-outline" id="learn-foreign-lang" style="width: 100%; padding: 0.8rem;">
+                            <option value="" disabled selected>Select Language</option>
+                            <option value="fr-FR">French (Français)</option>
+                            <option value="ja-JP">Japanese (日本語)</option>
+                            <option value="de-DE">German (Deutsch)</option>
+                            <option value="es-ES">Spanish (Español)</option>
+                            <option value="ko-KR">Korean (한국어)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="learning-interaction" class="hidden">
+
+                    <!-- NEW: Guided Flow Container -->
+                    <div class="learning-flow-container">
+
+                        <!-- Step 1: Input -->
+                        <div class="learning-input-area" id="learning-step-1">
+                            <div class="learn-select-group" style="max-width: 300px; margin: 0 auto 2rem auto;">
+                                <label>I speak:</label>
+                                <select class="btn-outline" id="learn-known-lang" style="width: 100%; padding: 0.8rem;">
+                                    <option value="en-IN">English (India)</option>
+                                    <option value="hi-IN">Hindi (हिंदी)</option>
+                                    <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                                    <option value="ta-IN">Tamil (தமிழ்)</option>
+                                    <option value="te-IN">Telugu (తెలుగు)</option>
+                                    <option value="ml-IN">Malayalam (മലയാളം)</option>
+                                    <option value="mr-IN">Marathi (मराठी)</option>
+                                    <option value="bn-IN">Bengali (বাংলা)</option>
+                                    <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                                    <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                                </select>
+                            </div>
+                            <p class="text-muted" style="margin-bottom: 1rem;">Tap mic and speak a phrase to learn it in
+                                <span id="target-lang-display" class="text-highlight">...</span>
+                            </p>
+                            <button class="btn-mic-lg" id="learn-input-mic" style="margin: 0 auto;">
+                                <span class="material-icons-round">mic</span>
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Result (Teacher) -->
+                        <div class="learning-result-card hidden" id="learning-step-2">
+                            <h2 class="learning-target-text" id="learn-target-text">...</h2>
+                            <p class="learning-source-sub" id="learn-source-sub">(...)</p>
+
+                            <button class="btn-audio-play" id="learn-play-btn">
+                                <span class="material-icons-round">volume_up</span> Play Audio
+                            </button>
+                        </div>
+
+                        <!-- Step 3: Practice (Student) -->
+                        <div class="learning-practice-area hidden" id="learning-step-3">
+                            <p class="practice-prompt">Now try pronouncing this sentence.</p>
+
+                            <!-- Mic Container -->
+                            <div style="margin-bottom: 2rem;">
+                                <button class="btn-practice-mic" id="learn-practice-mic">
+                                    <span class="material-icons-round">mic</span>
+                                </button>
+                            </div>
+
+                            <!-- Score Container - Forced below -->
+                            <div style="display: block;">
+                                <div class="score-card hidden" id="learn-score-card">
+                                    <span class="score-value" id="learn-score-val">--</span>
+                                    <span class="score-label">Accuracy Score</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VOICE CUSTOMIZATION PAGE -->
+        <section id="view-voice" class="view-section hidden">
+            <div class="flex justify-center items-center w-full" style="min-height: 60vh;">
+                <div class="glass" style="max-width: 600px; width: 100%; padding: 2rem;">
+                    <h2
+                        style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+                        Voice Customization</h2>
+
+                    <div class="flex-col gap-md">
+                        <!-- Gender -->
+                        <div>
+                            <label style="font-weight: 500; margin-bottom: 0.5rem; display: block;">Voice Gender</label>
+                            <div class="flex gap-md">
+                                <label class="flex items-center gap-sm cursor-pointer">
+                                    <input type="radio" name="voice-gender" value="male" checked> Male
+                                </label>
+                                <label class="flex items-center gap-sm cursor-pointer">
+                                    <input type="radio" name="voice-gender" value="female"> Female
+                                </label>
+                            </div>
+                        </div>
+
+
+                        <!-- Speed -->
+                        <div>
+                            <label style="font-weight: 500; margin-bottom: 0.5rem; display: block;">Playback Speed:
+                                <span id="voice-speed-value" class="text-primary">1.0x</span></label>
+                            <input type="range" id="voice-speed-range" min="0.5" max="1.5" step="0.1" value="1.0"
+                                style="width: 100%;">
+                            <div class="flex justify-between text-muted" style="font-size: 0.8rem;">
+                                <span>Slow (0.5x)</span>
+                                <span>Normal (1.0x)</span>
+                                <span>Fast (1.5x)</span>
+                            </div>
+                        </div>
+
+                        <!-- Accent Info -->
+                        <div
+                            style="margin-top: 1rem; padding: 1rem; background: rgba(0,0,0,0.05); border-radius: var(--radius-sm);">
+                            <strong>Accent Auto-Selection:</strong> Regional accents (e.g., Indian English) are
+                            automatically prioritized based on your language selection.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MULTI-MODAL INPUT FUSION -->
+        <section id="view-multimodal" class="view-section hidden">
+            <div class="flex justify-center items-center w-full" style="min-height: 60vh;">
+                <div class="glass" style="max-width: 700px; width: 100%; padding: 2rem;">
+                    <div class="flex justify-between items-center" style="margin-bottom: 1.5rem;">
+                        <h2>Multi-Modal Input Fusion</h2>
+                        <div class="flex items-center gap-sm">
+                            <span style="font-weight: 500;">Target:</span>
+                            <select id="mm-target-lang" class="btn btn-outline" style="padding: 0.4rem;">
+                                <option value="hi-IN">Hindi</option>
+                                <option value="kn-IN">Kannada</option>
+                                <option value="ta-IN">Tamil</option>
+                                <option value="te-IN">Telugu</option>
+                                <option value="ml-IN">Malayalam</option>
+                                <option value="mr-IN">Marathi</option>
+                                <option value="bn-IN">Bengali</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Voice + Text -->
+                    <div
+                        style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-light);">
+                        <div class="flex items-center gap-sm" style="margin-bottom: 0.5rem;">
+                            <span class="material-icons-round text-primary">merge_type</span>
+                            <h3 style="margin: 0;">Voice + Text Hybrid</h3>
+                        </div>
+                        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">Speak part of a sentence,
+                            type
+                            the rest.</p>
+                        <div class="flex gap-sm">
+                            <input type="text" id="mm-text-input" class="text-input" placeholder="Type or use mic..."
+                                style="height: 50px;">
+                            <button id="mm-mic-btn" class="btn-mic-lg"
+                                style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <span class="material-icons-round">mic</span>
+                            </button>
+                        </div>
+                        <button id="mm-translate-btn" class="btn btn-primary"
+                            style="width: 100%; margin-top: 1rem;">Combine
+                            & Translate</button>
+                    </div>
+
+
+
+                    <!-- Fusion Result -->
+                    <div id="mm-result-container" class="glass hidden"
+                        style="margin-top: 2rem; padding: 1.5rem; border-left: 4px solid var(--primary);">
+                        <label class="status-label">AI Analysis Response</label>
+                        <p id="mm-result" style="color: var(--text-main); font-size: 1.2rem; font-weight: 500;"></p>
+                        <button class="btn-icon" id="mm-speak-btn" style="margin-top: 0.5rem;"><span
+                                class="material-icons-round">volume_up</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMERGENCY TRANSLATION NETWORK -->
+        <section id="view-emergency" class="view-section hidden">
+            <div class="flex justify-center items-center w-full" style="min-height: 70vh;">
+                <div class="glass emergency-container">
+                    <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+                        <div>
+                            <h2 style="color: #ef4444; margin: 0;">Emergency Translation Network</h2>
+                            <p class="text-muted" style="font-size: 0.9rem;">Global help, instantly localized</p>
+                        </div>
+                        <div class="flex items-center gap-sm glass" style="padding: 0.5rem 1rem; border-radius: 50px;">
+                            <span style="font-weight: 600;">Broadcast in:</span>
+                            <select id="emergency-target-lang" class="btn btn-outline" style="padding: 0.3rem;">
+                                <option value="hi-IN">Hindi</option>
+                                <option value="kn-IN">Kannada</option>
+                                <option value="ta-IN">Tamil</option>
+                                <option value="te-IN">Telugu</option>
+                                <option value="mr-IN">Marathi</option>
+                                <option value="bn-IN">Bengali</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex-col gap-lg items-center" style="width: 100%;">
+                        <!-- SOS Button -->
+                        <button id="sos-btn"
+                            style="width: 100%; max-width: 500px; height: 100px; border-radius: var(--radius-md); background: #ef4444; color: white; font-weight: 800; font-size: 1.8rem; border: none; cursor: pointer; animation: pulse 2s infinite; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; margin-bottom: 2rem;">
+                            <span class="material-icons-round" style="font-size: 2.5rem;">emergency</span>
+                            TRIGGER EMERGENCY SOS
+                        </button>
+
+                        <!-- Choices Grid -->
+                        <div
+                            style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; width: 100%; max-width: 500px; margin: 0 auto;">
+                            <button class="btn btn-outline emergency-cat" data-category="general"
+                                style="justify-content: center; height: 60px;">General Help</button>
+                            <button class="btn btn-outline emergency-cat" data-category="medical"
+                                style="justify-content: center; height: 60px;">Medical / Health</button>
+                            <button class="btn btn-outline emergency-cat" data-category="police"
+                                style="justify-content: center; height: 60px;">Police / Security</button>
+                            <button class="btn btn-outline emergency-cat" data-category="disaster"
+                                style="justify-content: center; height: 60px;">Disaster / Survival</button>
+                        </div>
+
+                        <!-- Interaction Area (Speak to Translate) -->
+                        <div id="sos-interaction-area" class="hidden flex-col items-center gap-md"
+                            style="width: 100%; max-width: 500px; margin-top: 2rem; padding: 1.5rem; background: rgba(239, 68, 68, 0.1); border-radius: var(--radius-md); border: 1px dashed #ef4444;">
+                            <p id="sos-prompt" style="font-weight: 600; color: #ef4444;">Select a category then tap mic
+                                to speak your emergency</p>
+
+                            <button class="btn-mic-lg" id="sos-mic-btn"
+                                style="background: #ef4444; width: 80px; height: 80px;">
+                                <span class="material-icons-round" style="font-size: 2.5rem; color: white;">mic</span>
+                            </button>
+
+                            <div id="sos-result-container" class="glass hidden"
+                                style="width: 100%; padding: 1rem; margin-top: 1rem; border-left: 4px solid #ef4444;">
+                                <label class="status-label" style="color: #ef4444;">Localized Emergency Message</label>
+                                <p id="sos-translated-text"
+                                    style="font-size: 1.2rem; font-weight: 600; margin-top: 0.5rem;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+        </section>
+
+        <!-- HISTORY PAGE (FULL VIEW) -->
+        <section id="view-history" class="view-section hidden">
+            <div class="flex-col" style="padding: 2rem; max-width: 1000px; margin: 0 auto; width: 100%;">
+                <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+                    <h2>Translation History</h2>
+                    <button class="btn btn-outline" id="clear-history-btn">Clear All</button>
+                </div>
+                <div id="history-full-list" class="flex-col gap-md">
+                    <p class="text-muted">No history yet.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
